@@ -92,12 +92,7 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-Na primeira execução são criados dois usuários:
-
-| Perfil | Email | Senha |
-| --- | --- | --- |
-| Admin | `admin@essencial.com` | `senha-removida` |
-| Funcionário | `funcionario@essencial.com` | `senha-removida` |
+Na primeira execução são criados um usuário administrador e um funcionário. As senhas são sorteadas e mostradas uma única vez (no terminal ou, no app instalado, em uma janela). Para escolher as senhas, defina `INITIAL_ADMIN_PASSWORD` e `INITIAL_EMPLOYEE_PASSWORD` no `backend/.env` antes de rodar.
 
 ### App desktop
 

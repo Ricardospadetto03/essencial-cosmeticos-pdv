@@ -4,7 +4,7 @@ const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
 
 const { initializeDatabase, closeDatabase, get } = require('../config/database');
-const { seedUsers } = require('./seedUsers');
+const { seedUsers, describeAccess } = require('./seedUsers');
 const productService = require('../services/productService');
 const saleService = require('../services/saleService');
 
@@ -38,7 +38,10 @@ async function createSale(actor, clientName, items, finalizePayload) {
 
 async function seedDemo() {
   await initializeDatabase();
-  await seedUsers();
+  const created = await seedUsers();
+  if (created.length > 0) {
+    console.warn(describeAccess(created));
+  }
 
   const { count } = await get('SELECT COUNT(*) AS count FROM products');
   if (count > 0) {

@@ -1,7 +1,7 @@
 const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, dialog } = require('electron');
 
 const PORT = process.env.PORT || 3000;
 // Instalado, sempre roda em modo produção. Em desenvolvimento, "dev" abre o
@@ -61,12 +61,20 @@ async function bootstrapBackendAndGetUrl() {
 
   // 3) Só agora os módulos do backend podem ser carregados.
   const { initializeDatabase } = require('../backend/src/config/database');
-  const { seedUsers } = require('../backend/src/database/seedUsers');
+  const { seedUsers, describeAccess } = require('../backend/src/database/seedUsers');
   const { startBackupScheduler } = require('../backend/src/services/backupService');
   const expressApp = require('../backend/src/app');
 
   await initializeDatabase();
-  await seedUsers();
+  const created = await seedUsers();
+  if (created.length > 0) {
+    await dialog.showMessageBox({
+      type: 'info',
+      title: 'Primeiro acesso',
+      message: 'Primeiro acesso',
+      detail: describeAccess(created),
+    });
+  }
   startBackupScheduler();
 
   await new Promise((resolve, reject) => {

@@ -8,7 +8,7 @@ if (!process.env.JWT_SECRET) {
 
 const app = require('./src/app');
 const { initializeDatabase } = require('./src/config/database');
-const { seedUsers } = require('./src/database/seedUsers');
+const { seedUsers, describeAccess } = require('./src/database/seedUsers');
 const { startBackupScheduler } = require('./src/services/backupService');
 
 const PORT = process.env.PORT || 3000;
@@ -16,7 +16,10 @@ const PORT = process.env.PORT || 3000;
 async function bootstrap() {
   try {
     await initializeDatabase();
-    await seedUsers();
+    const created = await seedUsers();
+    if (created.length > 0) {
+      console.warn(describeAccess(created));
+    }
     startBackupScheduler();
 
     app.listen(PORT, () => {

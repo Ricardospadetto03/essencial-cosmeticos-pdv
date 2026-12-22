@@ -7,7 +7,7 @@ after(stopServer);
 
 test('login com credenciais corretas devolve token e dados do usuário', async () => {
   const { status, body } = await request('POST', '/auth/login', {
-    body: { email: 'ADMIN@essencial.com ', password: 'senha-removida' },
+    body: { email: 'ADMIN@essencial.com ', password: process.env.INITIAL_ADMIN_PASSWORD },
   });
 
   assert.equal(status, 200);

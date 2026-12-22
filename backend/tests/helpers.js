@@ -8,6 +8,8 @@ const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'essencial-test-'));
 process.env.DATABASE_DIR = tempDir;
 process.env.BACKUP_DIRECTORY = path.join(tempDir, 'backups');
 process.env.JWT_SECRET = 'segredo-de-teste';
+process.env.INITIAL_ADMIN_PASSWORD = 'senha-de-teste-admin';
+process.env.INITIAL_EMPLOYEE_PASSWORD = 'senha-de-teste-funcionario';
 
 const app = require('../src/app');
 const { initializeDatabase, closeDatabase } = require('../src/config/database');
@@ -62,8 +64,8 @@ async function login(email, password) {
   return body.token;
 }
 
-const loginAsAdmin = () => login('admin@essencial.com', 'senha-removida');
-const loginAsEmployee = () => login('funcionario@essencial.com', 'senha-removida');
+const loginAsAdmin = () => login('admin@essencial.com', process.env.INITIAL_ADMIN_PASSWORD);
+const loginAsEmployee = () => login('funcionario@essencial.com', process.env.INITIAL_EMPLOYEE_PASSWORD);
 
 async function createProduct(token, overrides = {}) {
   const { body } = await request('POST', '/products', {
